@@ -20,7 +20,7 @@ toml = "1"
 # 값 모델(`toml`)로 다시 써 내면 사용자가 적어 둔 주석이 조용히 사라진다.
 toml_edit = "0.25"
 unicode-normalization = "0.1"
-walkdir = "2"
+walkdir = "3"
 same-file = "1"
 # Windows `fs::canonicalize`가 돌려주는 `\\?\` 확장 경로를 자식 프로세스(Cypress·Node)에 넘기기
 # 전에 벗긴다. 접두어를 안전하게 뗄 수 있을 때만 떼고, 다른 플랫폼에서는 그대로다.
