@@ -2,13 +2,17 @@
 
 **English** · [한국어](#한국어)
 
-**Find a past Claude Code or Codex session by project or keyword, read what happened, and continue it — from one desktop app on macOS and Windows.**
+**Keep one goal moving across multiple AI accounts. Agent Manager uses workflow pacing to assign each round of work to an eligible account and keep the workflow within its usage budget.**
 
-Agent Manager is for developers who already use Claude Code or OpenAI Codex and lose track of sessions spread across projects and terminals. Google Antigravity and self-hosted local LLMs are supported as well.
+Agent Manager is a local-first desktop app for Claude Code, OpenAI Codex, and Google Antigravity. It also supports self-hosted local LLMs.
 
-![Sessions from several providers in one list, with folders and filters](https://github.com/shinkiki/local-agent-manager/releases/download/v0.3.1/am-031-en-sessions.png)
+## Highlights
 
-<!-- Replace this screenshot with the 30–45 s "search → read → continue" demo once it is recorded. -->
+- **One goal across multiple accounts.** Define a goal and a completion condition. Pacing uses account usage and configured limits to decide when to launch each round and which account should run it. Each round advances the same goal, and scheduled launches stop when an agent reports that the configured completion condition has been met.
+- **Built-in System MCP for Agent Manager.** AIA uses the `aia_system` MCP server to inspect account usage, sessions, and recurring requests. It also uses cataloged operations to manage workflows and settings, with approval for changes that require it.
+- **Add-ons for the tools your workflow needs.** Connect SSH servers, databases, Kubernetes clusters, and external MCP services such as Notion. Use Cypress for browser automation or index project files for search. Enable access to the tools each agent needs.
+
+![Workflow pacing showing the account pool and usage budget](https://github.com/shinkiki/local-agent-manager/releases/download/v0.3.1/am-031-en-pacing.png)
 
 ## Download
 
@@ -28,6 +32,12 @@ There are no public builds for Intel Macs or Linux desktops yet.
 - Agent Manager does not make Claude or Codex work offline. What you send still goes to that provider through its CLI, exactly as it does in a terminal. The app's own data — folders, notes, schedules, settings — stays on your computer.
 - For a local LLM only: an OpenAI-compatible server such as Ollama, plus [OpenCode](https://opencode.ai) (`opencode`) as the run harness. See [Local LLM provider](docs/local-llm.md) (Korean).
 
+## Quick start: run one goal across accounts
+
+1. After [installing](#installation), sign in to the CLI accounts you want to use and connect them in Agent Manager.
+2. Open **Workflows → Automation → Add goal**. Describe the result you want, such as clearing a test-failure backlog in a project, and choose **Start design**. Review AIA's proposed workflow and recurring request before approving them.
+3. In **Workflows → Workflow pacing**, select the participating accounts, set a usage budget and a completion condition, and enable pacing. Review each round's report from the goal card. Scheduled rounds run while the host is on and Agent Manager is running.
+
 ## Quick start: find a session and continue it
 
 1. Install the app ([macOS](#macos) · [Windows](#windows)) and launch it. The first launch can take a few seconds while local history loads.
@@ -39,12 +49,6 @@ There are no public builds for Intel Macs or Linux desktops yet.
 > Choosing a *different* provider in that panel does not move or convert the session. It starts a new session with that provider and hands off the recent messages as context; the original session is left unchanged.
 
 A longer walkthrough with troubleshooting is in [Getting started](docs/getting-started.md).
-
-## Highlights
-
-- **One session list across providers**: Search, filter, sort into folders, star, and annotate Claude Code, Codex, Antigravity, and local LLM sessions, then reopen any of them to keep working.
-- **Instructions and skills across projects**: See each project's `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` and its skills in one place. Keep a shared source, publish it to the projects and providers you choose, and see what is out of sync.
-- **Recurring requests**: Schedule a prompt hourly, daily, on weekdays, weekly, or with Cron, and review each run's result. Runs happen only while the computer is on and the app is running.
 
 ## All features
 
@@ -294,13 +298,17 @@ Claude, Claude Code, OpenAI, Codex, Google, Antigravity, Tailscale, and related 
 
 [English](#agent-manager) · **한국어**
 
-**Claude Code·Codex에 흩어진 대화와 작업을 프로젝트명이나 키워드로 찾아 내용을 확인하고, 그 자리에서 이어서 작업하는 데스크톱 앱입니다(macOS·Windows).**
+**여러 AI 계정이 하나의 목표를 이어서 처리합니다. Agent Manager는 워크플로 페이싱으로 회차마다 실행할 계정을 정하고, 설정한 사용량 예산 안에서 작업을 이어갑니다.**
 
-Claude Code나 OpenAI Codex를 이미 쓰면서 여러 프로젝트와 터미널에 흩어진 세션을 다시 찾기 어려웠던 개발자를 위한 앱입니다. Google Antigravity와 직접 띄운 로컬 LLM도 지원합니다.
+Agent Manager는 Claude Code, OpenAI Codex, Google Antigravity를 한곳에서 쓰는 로컬 중심 데스크톱 앱입니다. 직접 운영하는 로컬 LLM도 연결할 수 있습니다.
 
-![여러 공급자의 세션을 한 목록에서 폴더·필터로 정리](https://github.com/shinkiki/local-agent-manager/releases/download/v0.3.0/am-030-sessions.png)
+### 대표 기능
 
-<!-- "검색 → 확인 → 이어가기" 30~45초 데모를 촬영하면 이 화면을 교체합니다. -->
+- **페이싱으로 여러 계정이 하나의 목표 처리.** 목표와 완료 조건을 정하면 페이싱이 계정별 사용량과 설정한 한도를 보고 회차를 언제, 어느 계정으로 실행할지 결정합니다. 계정이 바뀌어도 각 회차는 같은 목표를 향해 진행하며, 에이전트가 완료 조건 충족을 보고하면 이후 예약 실행이 멈춥니다.
+- **Agent Manager 내장 시스템 MCP.** AIA는 `aia_system` MCP 서버로 계정 사용량, 세션, 반복 요청을 조회합니다. 카탈로그에 등록된 작업으로 워크플로와 설정도 관리하며, 승인이 필요한 변경은 실행 전에 확인을 받습니다.
+- **워크플로에 필요한 도구를 붙이는 애드온.** SSH 서버, 데이터베이스, Kubernetes 클러스터, Notion 같은 외부 MCP 서비스를 연결할 수 있습니다. Cypress로 브라우저 작업을 자동화하고 프로젝트 파일을 인덱싱해 검색할 수도 있습니다. 에이전트가 사용할 도구는 필요한 항목만 켤 수 있습니다.
+
+![계정 풀과 사용량 예산을 보여 주는 워크플로 페이싱 화면](https://github.com/shinkiki/local-agent-manager/releases/download/v0.3.0/am-030-pacing.png)
 
 ### 내려받기
 
@@ -320,6 +328,12 @@ Intel Mac과 Linux 데스크톱용 공개 배포본은 아직 없습니다.
 - Agent Manager를 쓴다고 Claude·Codex가 오프라인으로 동작하지는 않습니다. 보내는 요청은 터미널에서 쓸 때와 똑같이 CLI를 거쳐 해당 공급자에게 전달됩니다. 폴더·메모·반복 요청·설정 같은 앱 자체 데이터는 내 컴퓨터에 저장됩니다.
 - 로컬 LLM만 쓸 때: Ollama 같은 OpenAI 호환 서버와 실행 하네스인 [OpenCode](https://opencode.ai)(`opencode`)가 필요합니다. [로컬 LLM 공급자](docs/local-llm.md)를 참고하세요.
 
+### 빠른 시작 — 여러 계정으로 하나의 목표 진행하기
+
+1. 앱을 [설치](#설치)한 뒤, 사용할 CLI 계정에 로그인하고 Agent Manager에 연결합니다.
+2. **워크플로 → 자동화 → 목표 추가**에서 ‘프로젝트에 쌓인 테스트 실패 해결’처럼 원하는 결과를 적고 **설계 시작**을 누릅니다. AIA가 제안한 워크플로와 반복 요청을 검토한 뒤 승인합니다.
+3. **워크플로 → 워크플로 페이싱**에서 참여 계정과 사용량 예산, 완료 조건을 설정하고 페이싱을 켭니다. 회차별 결과는 목표 카드의 보고에서 확인할 수 있습니다. 예약 회차는 컴퓨터가 켜져 있고 Agent Manager가 실행 중일 때 동작합니다.
+
 ### 빠른 시작: 세션 찾아서 이어가기
 
 1. 앱을 설치하고([macOS](#macos-1) · [Windows](#windows-1)) 실행합니다. 처음 실행할 때는 로컬 대화 내역을 불러오느라 몇 초가 걸릴 수 있습니다.
@@ -331,12 +345,6 @@ Intel Mac과 Linux 데스크톱용 공개 배포본은 아직 없습니다.
 > 그 패널에서 *다른* 공급자를 고르면 세션이 옮겨지거나 변환되지 않습니다. 해당 공급자에 새 세션을 만들고 최근 대화를 맥락으로 넘기며, 원본 세션은 그대로 둡니다.
 
 자세한 순서와 문제 해결은 [시작하기](docs/getting-started.ko.md)에 있습니다.
-
-### 대표 기능
-
-- **여러 공급자의 세션을 한 목록에서**: Claude Code·Codex·Antigravity·로컬 LLM 세션을 검색·필터링하고 폴더·즐겨찾기·메모로 정리한 뒤 다시 열어 이어서 작업합니다.
-- **여러 프로젝트의 지침과 스킬 관리**: 프로젝트별 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`와 스킬을 한곳에서 보고, 공통 원본을 골라 둔 프로젝트·공급자에 게시한 뒤 어긋난 곳을 확인합니다.
-- **반복 요청**: 매시간·매일·평일·매주 또는 Cron으로 요청을 예약하고 실행마다 결과를 확인합니다. 컴퓨터가 켜져 있고 앱이 실행 중일 때만 동작합니다.
 
 ### 전체 기능
 
